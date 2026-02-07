@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Vruti ❤️</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+:root{
+  --heart-red: #e11d48;
+  --soft-pink: #ff2f78;
+}
+
+/* ================= BODY ================= */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #ff9ab6 0%, #ff6fa0 45%, #ff4f87 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow:hidden;
+  transition: background 650ms ease;
+  padding:18px;
+}
+body.dark{
+  background: radial-gradient(circle at top, #0f0f14 0%, #07070b 60%, #000 100%);
+}
+
+/* ================= STAGE ================= */
+.stage{
+  width:100%;
+  max-width:460px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  min-height:340px;
+}
+
+/* ================= ENVELOPE ================= */
+.envelope-wrap{
+  position:relative;
+  width:min(360px,92vw);
+  height:240px;
+  perspective:1200px;
+  cursor:pointer;
+  transition:opacity 1200ms ease, transform 1200ms ease;
+  z-index:5;
+}
+.envelope-wrap.fade-out{
+  opacity:0;
+  transform:scale(0.92);
+  pointer-events:none;
+}
+.envelope{
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 30px 70px rgba(0,0,0,0.22);
+  overflow:hidden;
+}
+.env-body{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#fff,#fff1f6);
+}
+.flap{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:55%;
+  transform-origin:top center;
+  transition:transform 700ms cubic-bezier(.2,.9,.2,1);
+}
+.flap::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  border-left:180px solid transparent;
+  border-right:180px solid transparent;
+  border-top:140px solid #ffd3e2;
+}
+.seal{
+  position:absolute;
+  left:50%;
+  top:56%;
+  transform:translate(-50%,-50%);
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #ff7aa8, #ff2f78);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  font-size:22px;
+  transition:opacity 400ms ease, transform 400ms ease;
+}
+.opened .flap{ transform:rotateX(155deg); }
+.opened .seal{ opacity:0; transform:scale(0.85); }
+
+/* ================= CARD ================= */
+.letter{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scale(0.96);
+  width:min(360px,92vw);
+  height:240px;
+  background:rgba(255,255,255,0.98);
+  border-radius:26px;
+  box-shadow:0 26px 60px rgba(0,0,0,0.22);
+  padding:26px 22px;
+  opacity:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  transition:
+    opacity 600ms ease,
+    transform 600ms cubic-bezier(.2,.9,.2,1),
+    height 650ms cubic-bezier(.2,.9,.2,1),
+    background 650ms ease;
+  pointer-events:none;
+}
+.letter.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+  pointer-events:auto;
+  z-index:10;
+}
+
+/* Expanded YES state */
+.letter.expanded{
+  height:min(350px,80vh);
+  justify-content:flex-start;
+  padding-top:22px;
+  overflow:auto;
+  background:#ffe6ef;
+}
+
+/* 🔥 FORCE HEART-RED ONLY IN EXPANDED STATE */
+.letter.expanded .title,
+.letter.expanded .sub,
+.letter.expanded .yes-text{
+  color:var(--heart-red) !important;
+}
+
+/* ================= TEXT ================= */
+.title{
+  margin:0 0 10px;
+  font-size:clamp(1.6rem,5.5vw,2rem);
+  color:var(--soft-pink);
+  line-height:1.25;
+}
+.sub{
+  margin:0 0 18px;
+  color:rgba(255,47,120,0.85);
+  font-size:1.05rem;
+}
+
+/* ================= BUTTONS ================= */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:12px;
+}
+button{
+  border:none;
+  border-radius:999px;
+  padding:13px 24px;
+  font-size:1.05rem;
+  cursor:pointer;
+}
+#yes{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:white;
+}
+#no{
+  background:linear-gradient(135deg,#ef4444,#b91c1c);
+  color:white;
+  position:relative;
+}
+
+/* ================= GIF ================= */
+img{
+  width:100%;
+  border-radius:16px;
+  margin-top:16px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.18);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="loveMusic">
+  <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stage">
+
+  <div class="envelope-wrap" id="envWrap">
+    <div class="envelope">
+      <div class="env-body"></div>
+      <div class="flap"></div>
+      <div class="seal">❤</div>
+    </div>
+  </div>
+
+  <div class="letter" id="letter">
+    <h1 class="title" id="qTitle"></h1>
+    <p class="sub" id="qSub"></p>
+
+    <div class="buttons" id="btnRow">
+      <button id="yes">YES 😍</button>
+      <button id="no">NO 😅</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const envWrap=document.getElementById("envWrap");
+const letter=document.getElementById("letter");
+const qTitle=document.getElementById("qTitle");
+const qSub=document.getElementById("qSub");
+const btnRow=document.getElementById("btnRow");
+const yesBtn=document.getElementById("yes");
+const noBtn=document.getElementById("no");
+const music=document.getElementById("loveMusic");
+
+let opened=false, noScale=1, yesScale=1;
+
+envWrap.onclick=()=>{
+  if(opened) return;
+  opened=true;
+
+  qTitle.textContent="Hey Vruti,";
+  qSub.textContent="will you marry me? 💍❤️";
+
+  envWrap.classList.add("opened");
+  setTimeout(()=>letter.classList.add("show"),420);
+  setTimeout(()=>envWrap.classList.add("fade-out"),1500);
+};
+
+noBtn.onclick=e=>{
+  e.preventDefault();
+  noScale=Math.max(0.4,noScale-0.1);
+  yesScale=Math.min(1.7,yesScale+0.1);
+  noBtn.style.transform=`scale(${noScale}) translate(${Math.random()*200-100}px,${Math.random()*140-70}px)`;
+  yesBtn.style.transform=`scale(${yesScale})`;
+};
+
+yesBtn.onclick=async()=>{
+  document.body.classList.add("dark");
+  letter.classList.add("expanded");
+
+  try{ await music.play(); }catch{}
+
+  qTitle.innerHTML=`<span class="yes-text">I love you, Vruti ❤️🥹</span>`;
+  qSub.innerHTML=`<span class="yes-text">Forever starts now 💍</span>`;
+  btnRow.style.display="none";
+
+  const img=document.createElement("img");
+  img.src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+  letter.appendChild(img);
+};
+</script>
+
+</body>
+</html>
